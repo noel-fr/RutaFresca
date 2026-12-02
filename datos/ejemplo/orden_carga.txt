@@ -1,0 +1,21 @@
+# orden_carga|id_caja|id_pedido|tienda
+1|C001|P008|Comercial El Progreso
+2|C002|P008|Comercial El Progreso
+3|C003|P008|Comercial El Progreso
+4|C004|P005|Pulperia Mi Bendicion
+5|C005|P005|Pulperia Mi Bendicion
+6|C006|P005|Pulperia Mi Bendicion
+7|C007|P006|Mini Super La Familia
+8|C008|P006|Mini Super La Familia
+9|C009|P003|Pulperia San Jose
+10|C010|P003|Pulperia San Jose
+11|C011|P003|Pulperia San Jose
+12|C012|P003|Pulperia San Jose
+13|C013|P007|Pulperia El Carmen
+14|C014|P004|Comercial Los Pinos
+15|C015|P004|Comercial Los Pinos
+16|C016|P002|Mini Super El Ahorro
+17|C017|P002|Mini Super El Ahorro
+18|C018|P001|Pulperia La Esperanza
+19|C019|P001|Pulperia La Esperanza
+20|C020|P001|Pulperia La Esperanza

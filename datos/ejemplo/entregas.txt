@@ -1,0 +1,9 @@
+# id_pedido|id_caja|tienda|estado|hora_entrega
+P001|C020|Pulperia La Esperanza|Entregado|08:00
+P001|C019|Pulperia La Esperanza|Entregado|08:00
+P001|C018|Pulperia La Esperanza|Entregado|08:00
+P002|C017|Mini Super El Ahorro|Entregado|08:25
+P002|C016|Mini Super El Ahorro|Entregado|08:25
+P004|C015|Comercial Los Pinos|Entregado|08:50
+P004|C014|Comercial Los Pinos|Entregado|08:50
+P007|C013|Pulperia El Carmen|Entregado|09:15
