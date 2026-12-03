@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import Ruta from "./screens/Ruta";
-import OrdenCarga from "./screens/OrdenCarga";
-import Pruebas from "./screens/Pruebas";
+import Ruta from "./src/screens/Ruta";
+import OrdenCarga from "./src/screens/OrdenCarga";
+import Pruebas from "./src/screens/Pruebas";
 
 const PANTALLAS = { Ruta, OrdenCarga, Pruebas };
 
