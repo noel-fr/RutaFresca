@@ -10,39 +10,66 @@ ColaEnlazada::ColaEnlazada() {
 }
 
 ColaEnlazada::~ColaEnlazada() {
-    // Avance 2: recorrer frente -> siguiente y hacer delete de cada nodo.
+    NodoCola* actual = frente;
+    while (actual != nullptr) {
+        NodoCola* siguiente = actual->siguiente;
+        delete actual;
+        actual = siguiente;
+    }
 }
 
 void ColaEnlazada::enqueue(Pedido x) {
-    // Avance 2: crear new NodoCola(x). Vacia -> frente y final lo apuntan.
-    // Si no, final->siguiente = nodo nuevo y final = nodo nuevo. Sumar 1
-    // a cantidad.
+    NodoCola* nodoNuevo = new NodoCola(x);
+    if (estaVacia()) {
+        frente = nodoNuevo;
+        final = nodoNuevo;
+    } else {
+        final->siguiente = nodoNuevo;
+        final = nodoNuevo;
+    }
+    cantidad++;
 }
 
 Pedido ColaEnlazada::dequeue() {
-    // Avance 2: vacia -> error. Si no, guardar frente->dato, avanzar
-    // frente = frente->siguiente (si queda nullptr, final tambien), hacer
-    // delete del nodo viejo y restar 1 a cantidad.
-    return Pedido();
+    if (estaVacia()) {
+        throw underflow_error("ColaEnlazada vacia: no hay pedido que despachar.");
+    }
+    NodoCola* viejo = frente;
+    Pedido p = viejo->dato;
+    frente = frente->siguiente;
+    if (frente == nullptr) {
+        final = nullptr;
+    }
+    delete viejo;
+    cantidad--;
+    return p;
 }
 
 Pedido ColaEnlazada::front() {
-    // Avance 2: vacia -> devolver Pedido() vacio. Si no, frente->dato tal
-    // cual, sin modificar nada.
-    return Pedido();
+    if (estaVacia()) {
+        return Pedido();
+    }
+    return frente->dato;
 }
 
 bool ColaEnlazada::estaVacia() {
-    // Avance 2: devolver frente == nullptr.
-    return true;
+    return frente == nullptr;
 }
 
 int ColaEnlazada::tamano() {
-    // Avance 2: devolver cantidad.
-    return 0;
+    return cantidad;
 }
 
 void ColaEnlazada::mostrar() {
-    // Avance 2: recorrer desde frente hasta nullptr e imprimir cada
-    // pedido en orden de despacho.
+    if (estaVacia()) {
+        cout << "  (cola vacia)\n";
+        return;
+    }
+    NodoCola* actual = frente;
+    while (actual != nullptr) {
+        cout << "  ";
+        imprimirPedido(actual->dato);
+        cout << "\n";
+        actual = actual->siguiente;
+    }
 }
