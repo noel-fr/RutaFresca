@@ -1,34 +1,54 @@
 import { useState } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import Ruta from "./src/screens/Ruta";
 import OrdenCarga from "./src/screens/OrdenCarga";
 import Pruebas from "./src/screens/Pruebas";
+import { construirLista } from "./src/utils/parsearRuta";
+import { RUTA_EJEMPLO } from "./src/datos/rutaEjemplo";
+import { COLORES } from "./src/tema";
 
 const PANTALLAS = { Ruta, OrdenCarga, Pruebas };
+const NOMBRES = { Ruta: "Ruta", OrdenCarga: "Orden de carga", Pruebas: "Pruebas" };
 
 export default function App() {
   const [actual, setActual] = useState("Ruta");
+  // La lista de paradas es una sola y la comparten las tres pantallas.
+  const [lista, setLista] = useState(() => construirLista(RUTA_EJEMPLO));
+  const [version, setVersion] = useState(0);
+
+  // La lista se modifica en el mismo objeto, así que se fuerza un nuevo render.
+  const refrescar = () => setVersion((v) => v + 1);
+  // Para cargar una lista completamente nueva.
+  const reemplazar = (nueva) => {
+    setLista(nueva);
+    setVersion((v) => v + 1);
+  };
+
   const Pantalla = PANTALLAS[actual];
 
   return (
-    <View style={styles.contenedor}>
-      <Text style={styles.titulo}>RutaFresca - Planificador</Text>
-      <View style={styles.menu}>
+    <View style={estilos.contenedor}>
+      <StatusBar style="dark" />
+      <Text style={estilos.titulo}>RutaFresca - Planificador</Text>
+      <View style={estilos.menu}>
         {Object.keys(PANTALLAS).map((nombre) => (
-          <Pressable key={nombre} onPress={() => setActual(nombre)} style={styles.boton}>
-            <Text style={actual === nombre ? styles.activo : undefined}>{nombre}</Text>
+          <Pressable key={nombre} onPress={() => setActual(nombre)} style={[estilos.boton, actual === nombre && estilos.botonActivo]}>
+            <Text style={actual === nombre ? estilos.textoActivo : estilos.texto}>{NOMBRES[nombre]}</Text>
           </Pressable>
         ))}
       </View>
-      <Pantalla />
+      <Pantalla lista={lista} version={version} refrescar={refrescar} reemplazar={reemplazar} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  contenedor: { flex: 1, paddingTop: 50, backgroundColor: "#fff" },
-  titulo: { fontSize: 20, fontWeight: "bold", textAlign: "center", marginBottom: 12 },
-  menu: { flexDirection: "row", justifyContent: "space-around", marginBottom: 12 },
-  boton: { padding: 8 },
-  activo: { fontWeight: "bold" },
+const estilos = StyleSheet.create({
+  contenedor: { flex: 1, paddingTop: 50, backgroundColor: COLORES.fondo },
+  titulo: { fontSize: 20, fontWeight: "bold", textAlign: "center", marginBottom: 10, color: COLORES.texto },
+  menu: { flexDirection: "row", justifyContent: "space-around", marginBottom: 6, paddingHorizontal: 8 },
+  boton: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 6 },
+  botonActivo: { backgroundColor: COLORES.verde },
+  texto: { color: COLORES.texto },
+  textoActivo: { color: COLORES.blanco, fontWeight: "bold" },
 });
