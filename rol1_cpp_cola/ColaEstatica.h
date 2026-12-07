@@ -3,8 +3,10 @@
 
 #include "Pedido.h"
 
-// Cola de pedidos sobre arreglo fijo, con dos contadores: frente (el que
-// se despacha) y final (proxima posicion libre). No usa std::queue.
+// Cola de pedidos sobre arreglo fijo circular, con dos contadores: frente
+// (el que se despacha) y final (proxima posicion libre). Los indices dan
+// la vuelta con modulo CAPACIDAD para reusar las casillas que ya se
+// despacharon. No usa std::queue.
 class ColaEstatica {
 private:
     static const int CAPACIDAD = 50;
@@ -25,6 +27,8 @@ public:
     bool estaVacia();
 
     int tamano();
+
+    int capacidad(); // CAPACIDAD, para el reporte y las pruebas
 
     void mostrar(); // imprime la cola en orden de despacho
 };
