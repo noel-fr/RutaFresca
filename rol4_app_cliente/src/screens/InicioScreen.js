@@ -16,6 +16,16 @@ export default function InicioScreen({ navegar }) {
                 title="Modo tendero"
                 onPress={() => navegar("Tendero")}
             />
+
+            <Button
+                title="Pruebas de estructuras"
+                onPress={() => navegar("Pruebas")}
+            />
+
+            <Button
+                title="Experimento Big O"
+                onPress={() => navegar("BigO")}
+            />
         </View>
     );
 }

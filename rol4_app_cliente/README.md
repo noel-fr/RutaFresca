@@ -12,81 +12,215 @@
 
 ## 2. Descripción del módulo
 
-La aplicación permitirá al repartidor consultar las paradas pendientes de su ruta y confirmar las entregas realizadas. También permitirá al tendero consultar el estado de su pedido y recibir avisos relacionados con la entrega de sus productos.
+RutaFresca es una aplicación móvil que permite gestionar las paradas pendientes del repartidor, registrar las entregas realizadas y administrar los avisos del tendero.
 
-Se utilizarán estructuras de datos enlazadas implementadas desde cero para gestionar la navegación, las paradas pendientes y los avisos.
+La aplicación utiliza estructuras de datos enlazadas implementadas desde cero, aplicando los principios LIFO y FIFO para resolver las necesidades de navegación y procesamiento de información.
 
-## 3. Listado de pantallas
-
-| Pantalla | Archivo | Descripción |
-|---|---|---|
-| Inicio | InicioScreen.js | Permite seleccionar el modo repartidor o tendero. |
-| Modo repartidor | RepartidorScreen.js | Permite acceder a las opciones del repartidor. |
-| Paradas pendientes | ParadasScreen.js | Mostrará las tiendas pendientes de visitar y permitirá confirmar una entrega. |
-| Entregas realizadas | EntregasScreen.js | Mostrará las entregas completadas. |
-| Modo tendero | TenderoScreen.js | Permite acceder a las opciones del tendero. |
-| Mi pedido | PedidoScreen.js | Mostrará la información y el estado del pedido. |
-| Bandeja de avisos | AvisosScreen.js | Mostrará los avisos recibidos en orden de llegada. |
-
-## 4. Listado de avisos
-
-| Aviso | Descripción |
-|---|---|
-| Tu pedido salió | Se generará cuando el pedido salga para su distribución. |
-| El camión va a dos paradas | Se generará cuando falten dos paradas para llegar a la tienda. |
-| Entregado | Se generará cuando se complete la entrega del pedido. |
-
-Los avisos serán almacenados en una ColaEnlazada y se atenderán siguiendo el principio FIFO: primero en entrar, primero en salir.
-
-## 5. Estructuras de datos
+## 3. Estructuras de datos implementadas
 
 ### Nodo
 
-Almacenará un dato y una referencia al siguiente nodo.
+Representa un elemento de una estructura enlazada.
 
 Atributos privados:
 
-- `#dato`
-- `#siguiente`
+- `#dato`: almacena la información.
+- `#siguiente`: almacena la referencia al siguiente nodo.
 
 ### PilaEnlazada
 
-Se utilizará para gestionar la navegación entre pantallas mediante el principio LIFO: último en entrar, primero en salir.
+Gestiona el historial de navegación entre las pantallas de la aplicación mediante el principio LIFO (último en entrar, primero en salir).
 
-Operaciones:
+Atributos privados:
 
-- `push(x)`
-- `pop()`
-- `peek()`
-- `estaVacia()`
-- `tamano()`
-- `mostrar()`
+- `#tope`
+- `#cantidad`
+
+| Operación | Descripción | Big O |
+|---|---|---|
+| push(x) | Inserta un elemento en el tope. | O(1) |
+| pop() | Elimina y devuelve el elemento del tope. | O(1) |
+| peek() | Consulta el elemento del tope. | O(1) |
+| estaVacia() | Comprueba si la pila está vacía. | O(1) |
+| tamano() | Devuelve la cantidad de elementos. | O(1) |
+| mostrar() | Recorre los elementos de la pila. | O(n) |
 
 ### ColaEnlazada
 
-Se utilizará para gestionar las paradas pendientes del repartidor y la bandeja de avisos del tendero mediante dos instancias independientes.
+Gestiona las paradas pendientes y los avisos del tendero mediante dos instancias independientes, aplicando el principio FIFO (primero en entrar, primero en salir).
 
-Operaciones:
+Atributos privados:
 
-- `enqueue(x)`
-- `dequeue()`
-- `front()`
-- `estaVacia()`
-- `tamano()`
-- `mostrar()`
+- `#frente`
+- `#final`
+- `#cantidad`
 
-## 6. Archivos de intercambio
+| Operación | Descripción | Big O |
+|---|---|---|
+| enqueue(x) | Inserta un elemento al final. | O(1) |
+| dequeue() | Elimina y devuelve el primer elemento. | O(1) |
+| front() | Consulta el primer elemento. | O(1) |
+| estaVacia() | Comprueba si la cola está vacía. | O(1) |
+| tamano() | Devuelve la cantidad de elementos. | O(1) |
+| mostrar() | Recorre los elementos de la cola. | O(n) |
+
+Todas las estructuras fueron implementadas utilizando nodos y atributos privados, sin utilizar estructuras enlazadas de bibliotecas externas.
+
+## 4. Pantallas de la aplicación
+
+| Pantalla | Archivo | Estado |
+|---|---|---|
+| Inicio | InicioScreen.js | Funcional |
+| Modo repartidor | RepartidorScreen.js | Funcional |
+| Paradas pendientes | ParadasScreen.js | Funcional con datos de ejemplo |
+| Entregas realizadas | EntregasScreen.js | Funcional |
+| Modo tendero | TenderoScreen.js | Funcional |
+| Mi pedido | PedidoScreen.js | Pendiente de integración |
+| Bandeja de avisos | AvisosScreen.js | Funcional con avisos simulados |
+| Pruebas de casos límite | PruebasScreen.js | Funcional |
+| Experimento Big O | BigOScreen.js | Funcional |
+
+## 5. Funcionalidades implementadas
+
+### Navegación personalizada
+
+La navegación entre pantallas utiliza una instancia de PilaEnlazada.
+
+- Abrir una pantalla: push().
+- Regresar a la pantalla anterior: pop().
+- Consultar la pantalla actual: peek().
+
+El botón Atrás es propio de la aplicación y no utiliza el historial de React Navigation.
+
+### Modo repartidor
+
+- Carga de ocho paradas mediante datos de ejemplo.
+- Visualización de las paradas pendientes.
+- Consulta de la siguiente parada.
+- Confirmación de entregas mediante dequeue().
+- Registro de entregas realizadas.
+- Actualización de la cantidad de paradas pendientes.
+- Identificación de la finalización de la ruta.
+
+### Modo tendero
+
+Bandeja de avisos implementada mediante ColaEnlazada.
+
+Avisos disponibles:
+
+- Tu pedido salió.
+- El camión va a dos paradas.
+- Entregado.
+
+La aplicación permite simular la recepción de avisos, consultar el siguiente aviso y retirarlo respetando el orden FIFO.
+
+Las paradas, entregas y avisos se conservan durante la navegación de la aplicación. Por el momento, no existe persistencia al cerrar completamente la aplicación.
+
+## 6. Pruebas de casos límite
+
+Se implementaron 28 pruebas automatizadas para verificar el funcionamiento de las estructuras de datos.
+
+| Estructura | Pruebas | Aprobadas |
+|---|---:|---:|
+| PilaEnlazada | 14 | 14 |
+| ColaEnlazada | 14 | 14 |
+| Total | 28 | 28 |
+
+Casos evaluados:
+
+- Estructura inicialmente vacía.
+- Consulta de una estructura vacía.
+- Eliminación de una estructura vacía.
+- Inserción de un solo elemento.
+- Eliminación del único elemento.
+- Inserción de múltiples elementos.
+- Comportamiento LIFO y FIFO.
+- Vaciado completo.
+- Reinserción después de vaciar la estructura.
+- Actualización de la cantidad de elementos.
+
+La capacidad máxima fija y la búsqueda de valores inexistentes no aplican directamente a las operaciones obligatorias de estas estructuras enlazadas.
+
+La pantalla de pruebas presenta el resultado esperado, el resultado obtenido y el estado de cada prueba.
+
+## 7. Experimento Big O
+
+Se realizaron mediciones experimentales utilizando performance.now() en un dispositivo móvil Samsung.
+
+Tamaños evaluados:
+
+- 1,000 elementos.
+- 10,000 elementos.
+- 100,000 elementos.
+
+### Resultados obtenidos
+
+Tiempos promedio en milisegundos por operación o par de operaciones.
+
+| Operación | n = 1,000 | n = 10,000 | n = 100,000 |
+|---|---:|---:|---:|
+| Peek | 0.000347 | 0.000339 | 0.000347 |
+| Push + Pop | 0.001226 | 0.001200 | 0.001211 |
+| Mostrar pila | 0.352862 | 3.331756 | 34.489210 |
+| Front | 0.000350 | 0.000336 | 0.000337 |
+| Enqueue + Dequeue | 0.001316 | 0.001285 | 0.001284 |
+| Mostrar cola | 0.329446 | 3.315797 | 34.426164 |
+| Push + Shift | 0.035743 | 0.357654 | 3.545692 |
+
+Los resultados de esta ejecución son consistentes con las complejidades teóricas O(1) y O(n).
+
+La metodología, el análisis y las conclusiones se encuentran en el documento [EXPERIMENTO_BIG_O.md](./EXPERIMENTO_BIG_O.md).
+
+Las evidencias se encuentran en la carpeta `evidencias/big_o/`.
+
+## 8. Archivos de intercambio
 
 | Archivo | Procedencia | Propósito |
 |---|---|---|
-| ruta.txt | Rol 3 – Planificador de ruta | Cargar las paradas pendientes del repartidor. |
-| entregas.txt | Rol 2 – Carga del camión | Consultar las entregas realizadas y el estado de los pedidos. |
+| ruta.txt | Rol 3 – Planificador de ruta | Obtener las paradas del repartidor. |
+| entregas.txt | Rol 2 – Carga del camión | Consultar las entregas y el estado de los pedidos. |
 
-Durante el desarrollo se utilizarán los archivos de ejemplo ubicados en `datos/ejemplo/` del repositorio principal.
+Durante el Avance 2 se utiliza el contenido de ruta.txt incorporado como datos de ejemplo dentro de la aplicación.
 
-## 7. Ejecución de la aplicación
+La importación definitiva de los archivos generados por los otros módulos se realizará en el Avance 3.
 
-Instalar las dependencias:
+## 9. Estructura del módulo
+
+```text
+rol4_app_cliente/
+├── assets/
+├── evidencias/
+│   └── big_o/
+├── src/
+│   ├── datos/
+│   │   └── rutaEjemplo.js
+│   ├── estructuras/
+│   │   ├── Nodo.js
+│   │   ├── PilaEnlazada.js
+│   │   └── ColaEnlazada.js
+│   ├── pruebas/
+│   │   ├── pruebasEstructuras.js
+│   │   └── experimentoBigO.js
+│   └── screens/
+│       ├── InicioScreen.js
+│       ├── RepartidorScreen.js
+│       ├── ParadasScreen.js
+│       ├── EntregasScreen.js
+│       ├── TenderoScreen.js
+│       ├── PedidoScreen.js
+│       ├── AvisosScreen.js
+│       ├── PruebasScreen.js
+│       └── BigOScreen.js
+├── App.js
+├── app.json
+├── package.json
+├── EXPERIMENTO_BIG_O.md
+└── README.md
+```
+
+## 10. Ejecución de la aplicación
+
+Desde la carpeta rol4_app_cliente, instalar las dependencias:
 
 ```bash
 npm install
@@ -98,29 +232,44 @@ Iniciar el proyecto:
 npx expo start
 ```
 
-Escanear el código QR utilizando Expo Go o ejecutar la aplicación en un emulador compatible.
+Escanear el código QR mediante Expo Go o utilizar un emulador compatible.
 
-## 8. Estado del Avance 1
+## 11. Estado de los avances
 
-- [x] Proyecto React Native creado con Expo.
-- [x] Aplicación ejecutada en un dispositivo móvil.
-- [x] Esqueleto de la clase Nodo.
-- [x] Esqueleto de la clase PilaEnlazada.
-- [x] Esqueleto de la clase ColaEnlazada.
-- [x] Pantallas iniciales creadas.
-- [x] Listado de pantallas documentado.
-- [x] Listado de avisos documentado.
+### Avance 1
 
-## 9. Funcionalidades pendientes
+- [x] Creación del proyecto Expo.
+- [x] Esqueletos de las estructuras de datos.
+- [x] Pantallas iniciales.
+- [x] Documentación de pantallas y avisos.
 
-- Implementar las operaciones de PilaEnlazada y ColaEnlazada.
-- Implementar la navegación mediante PilaEnlazada.
-- Implementar el botón Atrás personalizado.
-- Gestionar las paradas pendientes mediante ColaEnlazada.
-- Implementar la bandeja de avisos.
-- Realizar pruebas de casos límite.
-- Realizar el experimento de complejidad Big O.
-- Importar los archivos de intercambio.
-- Integrar el módulo con los demás componentes de RutaFresca.
+### Avance 2
 
-La navegación del Avance 1 es provisional. Las funcionalidades definitivas serán desarrolladas en los siguientes avances.
+- [x] Implementación completa de PilaEnlazada.
+- [x] Implementación completa de ColaEnlazada.
+- [x] Pruebas de casos límite.
+- [x] Botón Atrás personalizado.
+- [x] Navegación mediante PilaEnlazada.
+- [x] Bandeja de avisos mediante ColaEnlazada.
+- [x] Gestión de paradas pendientes.
+- [x] Registro de entregas realizadas.
+- [x] Experimento Big O.
+- [x] Ejecución y comprobación en dispositivo móvil.
+
+### Avance 3 – Pendiente
+
+- [ ] Importar los archivos reales de intercambio.
+- [ ] Completar la pantalla Mi pedido.
+- [ ] Generar avisos automáticamente según el avance de la ruta.
+- [ ] Integrar la aplicación con los demás módulos.
+- [ ] Mejorar la interfaz gráfica.
+- [ ] Elaborar la sección individual del informe técnico.
+- [ ] Comprobar el escenario de demostración final.
+- [ ] Preparar la defensa oral.
+
+## 12. Control de versiones
+
+| Versión | Fecha | Descripción |
+|---|---|---|
+| 1.0 | 02/12/2026 | Entrega del Avance 1. |
+| 2.0 | 06/12/2026 | Implementación de estructuras, navegación, avisos, paradas, pruebas y experimento Big O. |
