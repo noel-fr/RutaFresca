@@ -1,3 +1,4 @@
+// Nodo de la lista enlazada. Guarda una parada de la ruta y apunta al siguiente nodo.
 export class Nodo {
   #valor;
   #siguiente;
@@ -7,10 +8,16 @@ export class Nodo {
     this.#siguiente = null;
   }
 
-  // Devuelve el valor guardado
-  getValor() {}
-  // Devuelve el siguiente nodo
-  getSiguiente() {}
+  // Devuelve el valor (la parada) guardado en el nodo
+  getValor() {
+    return this.#valor;
+  }
+  // Devuelve el siguiente nodo, o null si este es el último
+  getSiguiente() {
+    return this.#siguiente;
+  }
   // Cambia el siguiente nodo
-  setSiguiente(nodo) {}
+  setSiguiente(nodo) {
+    this.#siguiente = nodo;
+  }
 }
