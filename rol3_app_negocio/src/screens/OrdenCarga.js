@@ -58,6 +58,7 @@ export default function OrdenCarga({ lista }) {
   const pasoActual = Math.min(paso, total);
   const { pila, salida, mensaje } = estadoEnPaso(traza, pasoActual);
   const framesDeArribaAbajo = pila.slice().reverse(); // el tope se dibuja arriba
+  const ruta = lista.mostrar();
 
   return (
     <ScrollView style={estilos.pantalla} contentContainerStyle={estilos.contenido}>
@@ -115,7 +116,7 @@ export default function OrdenCarga({ lista }) {
           <Text style={estilos.numero}>{i + 1}</Text>
           <View style={{ flex: 1 }}>
             <Text style={estilos.tienda}>{p.tienda}</Text>
-            <Text style={estilos.textoSuave}>{p.idPedido} · parada {p.ordenParada} · {p.cantidadCajas} cajas</Text>
+            <Text style={estilos.textoSuave}>{p.idPedido} · parada {ruta.indexOf(p) + 1} · {p.cantidadCajas} cajas</Text>
           </View>
         </View>
       ))}
