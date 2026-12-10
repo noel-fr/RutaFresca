@@ -1,14 +1,18 @@
 
-import { View, Text, Button, ScrollView, StyleSheet,} from "react-native";
+import { View, Text, Button, ScrollView, StyleSheet, } from "react-native";
+import { PackageCheck } from "lucide-react-native";
+import { estilosPantalla as styles } from "../tema/estilosPantalla";
+import BotonPrimario from "../componentes/BotonPrimario";
 
 export default function ParadasScreen({
     paradas,
     cantidad,
     siguienteParada,
     marcarEntregado,
+    rutaCargada,
 }) {
     return (
-        <ScrollView style={styles.container}>
+        <ScrollView style={styles.container} contentContainerStyle={styles.contenido}>
 
             <Text style={styles.titulo}>
                 Paradas pendientes
@@ -44,19 +48,23 @@ export default function ParadasScreen({
 
                     <Button
                         title="Marcar entregado"
+                        icono={PackageCheck}
                         onPress={marcarEntregado}
-                        color="#166534"
                     />
 
                 </View>
             ) : (
                 <View style={styles.destacada}>
                     <Text style={styles.negrita}>
-                        Ruta completada
+                        {rutaCargada
+                            ? "Ruta completada"
+                            : "Sin ruta cargada"}
                     </Text>
 
                     <Text>
-                        No hay paradas pendientes.
+                        {rutaCargada
+                            ? "No hay paradas pendientes."
+                            : "Primero debes importar una ruta."}
                     </Text>
                 </View>
             )}
@@ -95,32 +103,3 @@ export default function ParadasScreen({
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#FFFFFF",
-    },
-    titulo: {
-        fontSize: 24,
-        fontWeight: "bold",
-        marginBottom: 15,
-    },
-    resumen: {
-        fontSize: 16,
-        marginBottom: 15,
-    },
-    tarjeta: {
-        backgroundColor: "#DCFCE7",
-        padding: 15,
-        borderRadius: 8,
-        marginBottom: 10,
-        gap: 5,
-    },
-    negrita: {
-        fontWeight: "bold",
-    },
-    estado: {
-        color: "#166534",
-        fontWeight: "bold",
-    },
-});

@@ -1,15 +1,16 @@
 
 import { View, Text, ScrollView, StyleSheet, } from "react-native";
+import { estilosPantalla as styles } from "../tema/estilosPantalla";
 
 export default function EntregasScreen({entregas}) {
     return (
-        <ScrollView style={styles.container}>
+        <ScrollView style={styles.container} contentContainerStyle={styles.contenido}>
 
             <Text style={styles.titulo}>
                 Entregas realizadas
             </Text>
 
-            <Text style={styles.resumen}>
+            <Text style={styles.resumenTexto}>
                 Total de entregas: {entregas.length}
             </Text>
 
@@ -51,32 +52,3 @@ export default function EntregasScreen({entregas}) {
 }
 
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#FFFFFF",
-    },
-    titulo: {
-        fontSize: 24,
-        fontWeight: "bold",
-        marginBottom: 15,
-    },
-    resumen: {
-        fontSize: 16,
-        marginBottom: 15,
-    },
-    tarjeta: {
-        backgroundColor: "#DCFCE7",
-        padding: 15,
-        borderRadius: 8,
-        marginBottom: 10,
-        gap: 5,
-    },
-    negrita: {
-        fontWeight: "bold",
-    },
-    estado: {
-        color: "#166534",
-        fontWeight: "bold",
-    },
-});
