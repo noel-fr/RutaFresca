@@ -1,21 +1,52 @@
 
-import { View, Text, Button } from "react-native";
+import MenuScreen from "../componentes/MenuScreen";
 
 export default function InicioScreen({ navegar }) {
+
+    const opciones = [
+        {
+            simbolo: "R",
+            titulo: "Soy repartidor",
+            descripcion: "Gestiona tu ruta y entregas",
+            destino: "Repartidor",
+        },
+        {
+            simbolo: "T",
+            titulo: "Soy tendero",
+            descripcion: "Consulta tu pedido y avisos",
+            destino: "Tendero",
+        },
+        {
+            simbolo: "IM",
+            titulo: "Importar datos",
+            descripcion: "Carga los archivos de intercambio",
+            destino: "Importar",
+        },
+    ];
+
+    const herramientas = [
+        {
+            simbolo: "ED",
+            titulo: "Pruebas de estructuras",
+            descripcion: "Verificar pila y cola enlazadas",
+            destino: "Pruebas",
+        },
+        {
+            simbolo: "O",
+            titulo: "Experimento Big O",
+            descripcion: "Analizar la complejidad temporal",
+            destino: "BigO",
+        },
+    ];
+
     return (
-        <View>
-            <Text>RutaFresca</Text>
-            <Text>Selecciona tu modo de acceso</Text>
-
-            <Button
-                title="Modo repartidor"
-                onPress={() => navegar("Repartidor")}
-            />
-
-            <Button
-                title="Modo tendero"
-                onPress={() => navegar("Tendero")}
-            />
-        </View>
+        <MenuScreen
+            etiqueta="DISTRIBUCIÓN INTELIGENTE"
+            titulo="RutaFresca"
+            subtitulo="Conectando negocios y entregas"
+            opciones={opciones}
+            herramientas={herramientas}
+            navegar={navegar}
+        />
     );
 }

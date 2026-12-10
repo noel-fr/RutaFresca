@@ -10,33 +10,52 @@ ColaEstatica::ColaEstatica() {
 }
 
 void ColaEstatica::enqueue(Pedido x) {
-    // Avance 2: si cantidad == CAPACIDAD, lanzar error. Si no, guardar x
-    // en arreglo[final] y sumar 1 a final y a cantidad.
+    if (cantidad == CAPACIDAD) {
+        throw overflow_error("ColaEstatica llena: no se puede registrar el pedido " + x.id);
+    }
+    arreglo[final] = x;
+    final = (final + 1) % CAPACIDAD;
+    cantidad++;
 }
 
 Pedido ColaEstatica::dequeue() {
-    // Avance 2: si esta vacia, lanzar error. Si no, tomar arreglo[frente],
-    // sumar 1 a frente, restar 1 a cantidad, y devolver ese pedido.
-    return Pedido();
+    if (estaVacia()) {
+        throw underflow_error("ColaEstatica vacia: no hay pedido que despachar.");
+    }
+    Pedido p = arreglo[frente];
+    frente = (frente + 1) % CAPACIDAD;
+    cantidad--;
+    return p;
 }
 
 Pedido ColaEstatica::front() {
-    // Avance 2: vacia -> devolver Pedido() vacio. Si no, arreglo[frente]
-    // tal cual, sin modificar nada.
-    return Pedido();
+    if (estaVacia()) {
+        return Pedido();
+    }
+    return arreglo[frente];
 }
 
 bool ColaEstatica::estaVacia() {
-    // Avance 2: devolver cantidad == 0.
-    return true;
+    return cantidad == 0;
 }
 
 int ColaEstatica::tamano() {
-    // Avance 2: devolver cantidad.
-    return 0;
+    return cantidad;
+}
+
+int ColaEstatica::capacidad() {
+    return CAPACIDAD;
 }
 
 void ColaEstatica::mostrar() {
-    // Avance 2: recorrer de frente a final e imprimir cada pedido en
-    // orden de despacho.
+    if (estaVacia()) {
+        cout << "  (cola vacia)\n";
+        return;
+    }
+    for (int k = 0; k < cantidad; k++) {
+        int i = (frente + k) % CAPACIDAD;
+        cout << "  ";
+        imprimirPedido(arreglo[i]);
+        cout << "\n";
+    }
 }

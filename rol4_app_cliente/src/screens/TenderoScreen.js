@@ -1,20 +1,81 @@
 
-import { View, Text, Button } from "react-native";
+import {
+    View,
+    Text,
+    StyleSheet,
+} from "react-native";
 
-export default function TenderoScreen({ navegar }) {
+import MenuScreen from "../componentes/MenuScreen";
+import { colores } from "../tema/colores";
+
+export default function TenderoScreen({
+    navegar,
+    pedidoSeleccionado,
+    cantidadAvisos,
+}) {
+
+    const opciones = [
+        {
+            simbolo: "P",
+            titulo: "Mi pedido",
+            descripcion: "Consulta el estado de tu entrega",
+            destino: "Pedido",
+        },
+        {
+            simbolo: "A",
+            titulo: "Mis avisos",
+            descripcion: `${cantidadAvisos} avisos pendientes`,
+            destino: "Avisos",
+        },
+    ];
+
     return (
-        <View>
-            <Text>Modo tendero</Text>
+        <MenuScreen
+            etiqueta="MODO TENDERO"
+            titulo="Mi negocio"
+            subtitulo="Mantente informado sobre tus pedidos"
+            opciones={opciones}
+            navegar={navegar}
+        >
+            <View style={styles.tarjeta}>
 
-            <Button
-                title="Mi pedido"
-                onPress={() => navegar("Pedido")}
-            />
+                <Text style={styles.etiqueta}>
+                    Pedido seleccionado
+                </Text>
 
-            <Button
-                title="Mis avisos"
-                onPress={() => navegar("Avisos")}
-            />
-        </View>
+                <Text style={styles.pedido}>
+                    {pedidoSeleccionado ?? "Sin pedido"}
+                </Text>
+
+                <Text style={styles.descripcion}>
+                    {pedidoSeleccionado
+                        ? "Consulta el seguimiento de tu entrega."
+                        : "Importa una ruta para comenzar."}
+                </Text>
+
+            </View>
+        </MenuScreen>
     );
 }
+
+const styles = StyleSheet.create({
+    tarjeta: {
+        backgroundColor: colores.blanco,
+        borderRadius: 14,
+        padding: 20,
+        gap: 8,
+    },
+    etiqueta: {
+        color: colores.textoSecundario,
+        fontSize: 13,
+    },
+    pedido: {
+        color: colores.primario,
+        fontSize: 26,
+        fontWeight: "bold",
+    },
+    descripcion: {
+        color: colores.textoSecundario,
+        fontSize: 14,
+    },
+});
