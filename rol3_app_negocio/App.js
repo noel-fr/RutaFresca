@@ -3,17 +3,18 @@ import { View, Text, Pressable, StyleSheet } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import Ruta from "./src/screens/Ruta";
 import OrdenCarga from "./src/screens/OrdenCarga";
+import Archivos from "./src/screens/Archivos";
 import Pruebas from "./src/screens/Pruebas";
 import { construirLista } from "./src/utils/parsearRuta";
 import { RUTA_EJEMPLO } from "./src/datos/rutaEjemplo";
 import { COLORES } from "./src/tema";
 
-const PANTALLAS = { Ruta, OrdenCarga, Pruebas };
-const NOMBRES = { Ruta: "Ruta", OrdenCarga: "Orden de carga", Pruebas: "Pruebas" };
+const PANTALLAS = { Ruta, OrdenCarga, Archivos, Pruebas };
+const NOMBRES = { Ruta: "Ruta", OrdenCarga: "Carga", Archivos: "Archivos", Pruebas: "Pruebas" };
 
 export default function App() {
   const [actual, setActual] = useState("Ruta");
-  // La lista de paradas es una sola y la comparten las tres pantallas.
+  // La lista de paradas es una sola y la comparten todas las pantallas.
   const [lista, setLista] = useState(() => construirLista(RUTA_EJEMPLO));
   const [version, setVersion] = useState(0);
 

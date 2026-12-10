@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { ScrollView, View, Text, Pressable, StyleSheet } from "react-native";
 import { ejecutarPruebas } from "../pruebas/casosLista";
+import { ejecutarPruebasArchivos } from "../pruebas/casosArchivos";
 import { COLORES } from "../tema";
 
 // Pantalla de pruebas de casos límite: muestra la salida esperada al lado de la obtenida.
 export default function Pruebas() {
   const [corrida, setCorrida] = useState(0);
-  const resultados = ejecutarPruebas(); // se vuelve a ejecutar en cada render / corrida
+  const resultados = [...ejecutarPruebas(), ...ejecutarPruebasArchivos()]; // se vuelve a ejecutar en cada render / corrida
   const correctas = resultados.filter((r) => r.ok).length;
   const todasOk = correctas === resultados.length;
 

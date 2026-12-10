@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ScrollView, View, Text, TextInput, Pressable, StyleSheet } from "react-native";
 import ListaDibujada from "../components/ListaDibujada";
+import OrdenCargaLista from "../components/OrdenCargaLista";
 import { ListaEnlazada } from "../estructuras/ListaEnlazada";
 import { construirLista } from "../utils/parsearRuta";
 import { RUTA_EJEMPLO } from "../datos/rutaEjemplo";
@@ -176,6 +177,7 @@ export default function Ruta({ lista, refrescar, reemplazar }) {
         </View>
       )}
 
+      <OrdenCargaLista alReves={lista.mostrarAlReves()} ruta={paradas} />
       <Text style={estilos.seccion}>Nueva parada</Text>
       <TextInput style={estilos.input} placeholder="ID del pedido (ej. P009)" value={idPedido} onChangeText={setIdPedido} autoCapitalize="characters" />
       <TextInput style={estilos.input} placeholder="Tienda" value={tienda} onChangeText={setTienda} />
