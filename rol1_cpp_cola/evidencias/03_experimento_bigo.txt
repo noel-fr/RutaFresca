@@ -1,0 +1,16 @@
+
+=== Experimento Big O - Rol 1 (ColaEnlazada) ===
+
+Tiempo promedio de enqueue+dequeue (ms):
+n		ColaEnlazada	Vector (push_back+erase(0))
+1000		0.000223	0.016619
+10000		0.000233	0.113641
+100000		0.000151	1.022956
+
+Tiempo de un solo mostrar() completo (ms):
+n		ColaEnlazada.mostrar()
+1000		0.165899
+10000		1.660561
+100000		13.906719
+
+Listo. Estos numeros son los que van en la tabla del informe.

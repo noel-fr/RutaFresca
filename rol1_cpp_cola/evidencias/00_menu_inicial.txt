@@ -1,0 +1,13 @@
+
+--- Bodega de pedidos (RutaFresca) ---
+1. Cargar datos de ejemplo (datos/ejemplo/pedidos_despachados.txt)
+2. Registrar pedido nuevo
+3. Despachar un pedido manualmente (dequeue de prueba)
+4. Ver primero en la fila general
+5. Mostrar cola general
+6. Mostrar cola de una zona
+7. Reporte de pendientes y despachados
+8. Generar datos/pedidos_despachados.txt (para Rol 2 y Rol 3)
+9. Despachar el camion (hasta llenar su capacidad de cajas)
+0. Salir
+Opcion: Saliendo...

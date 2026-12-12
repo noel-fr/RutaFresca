@@ -1,0 +1,72 @@
+
+--- Bodega de pedidos (RutaFresca) ---
+1. Cargar datos de ejemplo (datos/ejemplo/pedidos_despachados.txt)
+2. Registrar pedido nuevo
+3. Despachar un pedido manualmente (dequeue de prueba)
+4. Ver primero en la fila general
+5. Mostrar cola general
+6. Mostrar cola de una zona
+7. Reporte de pendientes y despachados
+8. Generar datos/pedidos_despachados.txt (para Rol 2 y Rol 3)
+9. Despachar el camion (hasta llenar su capacidad de cajas)
+0. Salir
+Opcion:   8 pedidos registrados desde el archivo de ejemplo.
+
+--- Bodega de pedidos (RutaFresca) ---
+1. Cargar datos de ejemplo (datos/ejemplo/pedidos_despachados.txt)
+2. Registrar pedido nuevo
+3. Despachar un pedido manualmente (dequeue de prueba)
+4. Ver primero en la fila general
+5. Mostrar cola general
+6. Mostrar cola de una zona
+7. Reporte de pendientes y despachados
+8. Generar datos/pedidos_despachados.txt (para Rol 2 y Rol 3)
+9. Despachar el camion (hasta llenar su capacidad de cajas)
+0. Salir
+Opcion:   Capacidad del camion (cajas):   Cargado: P001 | Pulperia La Esperanza | Norte | 3 cajas
+  Cargado: P002 | Mini Super El Ahorro | Norte | 2 cajas
+  Cargado: P003 | Pulperia San Jose | Sur | 4 cajas
+  Cargado: P004 | Comercial Los Pinos | Este | 2 cajas
+  Camion: 4 pedidos, 11 de 12 cajas.
+  Quedan 4 pedidos para el dia siguiente.
+
+--- Bodega de pedidos (RutaFresca) ---
+1. Cargar datos de ejemplo (datos/ejemplo/pedidos_despachados.txt)
+2. Registrar pedido nuevo
+3. Despachar un pedido manualmente (dequeue de prueba)
+4. Ver primero en la fila general
+5. Mostrar cola general
+6. Mostrar cola de una zona
+7. Reporte de pendientes y despachados
+8. Generar datos/pedidos_despachados.txt (para Rol 2 y Rol 3)
+9. Despachar el camion (hasta llenar su capacidad de cajas)
+0. Salir
+Opcion:   Pendientes en cola general: 4
+  Despachados en esta sesion: 4
+  Pendientes por zona -> Norte: 2, Sur: 2, Este: 2, Oeste: 2
+
+--- Bodega de pedidos (RutaFresca) ---
+1. Cargar datos de ejemplo (datos/ejemplo/pedidos_despachados.txt)
+2. Registrar pedido nuevo
+3. Despachar un pedido manualmente (dequeue de prueba)
+4. Ver primero en la fila general
+5. Mostrar cola general
+6. Mostrar cola de una zona
+7. Reporte de pendientes y despachados
+8. Generar datos/pedidos_despachados.txt (para Rol 2 y Rol 3)
+9. Despachar el camion (hasta llenar su capacidad de cajas)
+0. Salir
+Opcion:   Se escribieron 4 pedidos en datos/pedidos_despachados.txt
+
+--- Bodega de pedidos (RutaFresca) ---
+1. Cargar datos de ejemplo (datos/ejemplo/pedidos_despachados.txt)
+2. Registrar pedido nuevo
+3. Despachar un pedido manualmente (dequeue de prueba)
+4. Ver primero en la fila general
+5. Mostrar cola general
+6. Mostrar cola de una zona
+7. Reporte de pendientes y despachados
+8. Generar datos/pedidos_despachados.txt (para Rol 2 y Rol 3)
+9. Despachar el camion (hasta llenar su capacidad de cajas)
+0. Salir
+Opcion: Saliendo...
