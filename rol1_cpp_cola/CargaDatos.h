@@ -47,4 +47,23 @@ inline std::vector<Pedido> cargarPedidosDeEjemplo(const std::string& ruta) {
     return pedidos;
 }
 
+// Escribe datos/pedidos_despachados.txt, el archivo real que leen el Rol 2 y
+// el Rol 3 (no es el de ejemplo). Mismas columnas y mismo encabezado que
+// cargarPedidosDeEjemplo espera, para que el formato sea el mismo en los dos
+// lados.
+inline bool escribirPedidosDespachados(const std::vector<Pedido>& pedidos, const std::string& ruta) {
+    std::ofstream archivo(ruta);
+    if (!archivo.is_open()) {
+        return false;
+    }
+
+    archivo << "# id_pedido|tienda|zona|cantidad_cajas\n";
+    for (size_t i = 0; i < pedidos.size(); i++) {
+        const Pedido& p = pedidos[i];
+        archivo << p.id << "|" << p.tienda << "|" << p.zona << "|" << p.cajas << "\n";
+    }
+
+    return true;
+}
+
 #endif
