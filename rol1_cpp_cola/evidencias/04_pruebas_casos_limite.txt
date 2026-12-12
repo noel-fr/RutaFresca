@@ -1,0 +1,58 @@
+
+=== Pruebas de ColaEstatica ===
+  [OK] estaVacia() en una cola recien creada
+      Esperado: true
+      Obtenido: true
+  [OK] front() en una cola vacia
+      Esperado: (pedido vacio)
+      Obtenido: (pedido vacio)
+  [OK] dequeue() en una cola vacia
+      Esperado: lanzo error: ColaEstatica vacia: no hay pedido que despachar.
+      Obtenido: lanzo error: ColaEstatica vacia: no hay pedido que despachar.
+  [OK] tamano() con un solo elemento
+      Esperado: 1
+      Obtenido: 1
+  [OK] front() con un solo elemento
+      Esperado: P900|Pulperia Prueba|Norte|5
+      Obtenido: P900|Pulperia Prueba|Norte|5
+  [OK] dequeue() saca el unico elemento
+      Esperado: P900|Pulperia Prueba|Norte|5
+      Obtenido: P900|Pulperia Prueba|Norte|5
+  [OK] estaVacia() despues de sacar el unico elemento
+      Esperado: true
+      Obtenido: true
+  [OK] enqueue() con la cola llena (capacidad 50)
+      Esperado: lanzo error de cola llena
+      Obtenido: lanzo error de cola llena
+  [OK] front() luego de despachar todos los pedidos (ya no existe ninguno)
+      Esperado: (pedido vacio)
+      Obtenido: (pedido vacio)
+
+=== Pruebas de ColaEnlazada ===
+  [OK] estaVacia() en una cola recien creada
+      Esperado: true
+      Obtenido: true
+  [OK] front() en una cola vacia
+      Esperado: (pedido vacio)
+      Obtenido: (pedido vacio)
+  [OK] dequeue() en una cola vacia
+      Esperado: lanzo error: ColaEnlazada vacia: no hay pedido que despachar.
+      Obtenido: lanzo error: ColaEnlazada vacia: no hay pedido que despachar.
+  [OK] tamano() con un solo elemento
+      Esperado: 1
+      Obtenido: 1
+  [OK] front() con un solo elemento
+      Esperado: P901|Mini Super Prueba|Este|3
+      Obtenido: P901|Mini Super Prueba|Este|3
+  [OK] dequeue() saca el unico elemento
+      Esperado: P901|Mini Super Prueba|Este|3
+      Obtenido: P901|Mini Super Prueba|Este|3
+  [OK] estaVacia() despues de sacar el unico elemento
+      Esperado: true
+      Obtenido: true
+  [N/A] enqueue() con la cola llena: la ColaEnlazada no tiene limite de tamano.
+  [OK] front() luego de despachar todos los pedidos (ya no existe ninguno)
+      Esperado: (pedido vacio)
+      Obtenido: (pedido vacio)
+
+Pruebas terminadas.

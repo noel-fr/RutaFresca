@@ -1,0 +1,5 @@
+# id_pedido|tienda|zona|cantidad_cajas
+P001|Pulperia La Esperanza|Norte|3
+P002|Mini Super El Ahorro|Norte|2
+P003|Pulperia San Jose|Sur|4
+P004|Comercial Los Pinos|Este|2

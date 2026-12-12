@@ -33,21 +33,54 @@ void registrarPedido(const Pedido& p, ColaEstatica& general, ColaEnlazada& norte
     }
 }
 
+// El despacho real del proyecto: el camion tiene una capacidad de cajas, y
+// se sacan pedidos de la cola general (dequeue, en orden de llegada) hasta
+// llenarla. Si el siguiente pedido ya no cabe, se deja en la cola junto con
+// el resto, para el dia siguiente. Devuelve cuantos pedidos se cargaron.
+int despacharCamion(ColaEstatica& general, vector<Pedido>& historial, int capacidadCajas) {
+    int cajasCargadas = 0;
+    int pedidosCargados = 0;
+
+    while (!general.estaVacia()) {
+        Pedido siguiente = general.front();
+        if (cajasCargadas + siguiente.cajas > capacidadCajas) {
+            break; // ya no cabe completo, se queda para el dia siguiente
+        }
+        Pedido p = general.dequeue();
+        historial.push_back(p);
+        cajasCargadas += p.cajas;
+        pedidosCargados++;
+        cout << "  Cargado: ";
+        imprimirPedido(p);
+        cout << "\n";
+    }
+
+    cout << "  Camion: " << pedidosCargados << " pedidos, " << cajasCargadas
+         << " de " << capacidadCajas << " cajas.\n";
+    if (!general.estaVacia()) {
+        cout << "  Quedan " << general.tamano() << " pedidos para el dia siguiente.\n";
+    }
+    return pedidosCargados;
+}
+
 int main() {
     ColaEstatica colaGeneral;
     ColaEnlazada colaNorte, colaSur, colaEste, colaOeste;
     int despachados = 0;
+    vector<Pedido> historialDespachados; // lo que ya se despacho, para el archivo real
 
     int opcion = -1;
     while (opcion != 0) {
         cout << "\n--- Bodega de pedidos (RutaFresca) ---\n";
         cout << "1. Cargar datos de ejemplo (datos/ejemplo/pedidos_despachados.txt)\n";
         cout << "2. Registrar pedido nuevo\n";
-        cout << "3. Despachar siguiente pedido (orden de llegada)\n";
+        cout << "3. Despachar un pedido manualmente (dequeue de prueba)\n";
         cout << "4. Ver primero en la fila general\n";
         cout << "5. Mostrar cola general\n";
         cout << "6. Mostrar cola de una zona\n";
         cout << "7. Reporte de pendientes y despachados\n";
+        cout << "8. Generar datos/pedidos_despachados.txt (para Rol 2 y Rol 3)\n";
+        cout << "9. Despachar el camion (hasta llenar su capacidad de cajas)\n";
         cout << "0. Salir\n";
         cout << "Opcion: ";
         cin >> opcion;
@@ -90,6 +123,7 @@ int main() {
                 try {
                     Pedido p = colaGeneral.dequeue();
                     despachados++;
+                    historialDespachados.push_back(p);
                     cout << "  Pedido despachado: ";
                     imprimirPedido(p);
                     cout << "\n";
@@ -130,6 +164,35 @@ int main() {
                      << ", Este: " << colaEste.tamano()
                      << ", Oeste: " << colaOeste.tamano() << "\n";
                 break;
+            case 8: {
+                if (historialDespachados.empty()) {
+                    cout << "  Todavia no se ha despachado ningun pedido (opcion 3).\n";
+                    break;
+                }
+                bool ok = escribirPedidosDespachados(historialDespachados, "datos/pedidos_despachados.txt");
+                if (ok) {
+                    cout << "  Se escribieron " << historialDespachados.size()
+                         << " pedidos en datos/pedidos_despachados.txt\n";
+                } else {
+                    cout << "  No se pudo crear datos/pedidos_despachados.txt\n";
+                }
+                break;
+            }
+            case 9: {
+                if (colaGeneral.estaVacia()) {
+                    cout << "  No hay pedidos pendientes para despachar.\n";
+                    break;
+                }
+                int capacidad;
+                cout << "  Capacidad del camion (cajas): ";
+                cin >> capacidad;
+                if (capacidad <= 0) {
+                    cout << "  La capacidad debe ser mayor que 0.\n";
+                    break;
+                }
+                despachados += despacharCamion(colaGeneral, historialDespachados, capacidad);
+                break;
+            }
             case 0:
                 cout << "Saliendo...\n";
                 break;
