@@ -1,0 +1,39 @@
+
+--- PilaEstatica ---
+[OK]    Pila nueva esta vacia
+[OK]    Pila nueva tiene tamano 0
+[OK]    pop en pila vacia lanza excepcion
+[OK]    peek en pila vacia lanza excepcion
+[OK]    Tras 3 push el tamano es 3
+[OK]    peek devuelve el ultimo elemento (30)
+[OK]    peek no retira el elemento
+[OK]    pop respeta el orden LIFO
+[OK]    Queda vacia tras sacar todo
+[OK]    Se puede reutilizar tras vaciarla
+[OK]    capacidad() devuelve 3
+[OK]    Pila vacia no esta llena
+[OK]    Con 3 elementos esta llena
+[OK]    push en pila llena lanza excepcion
+[OK]    push fallido no cambia el tamano
+[OK]    Tras un pop ya no esta llena
+[OK]    Capacidad 0 lanza excepcion
+[OK]    Capacidad negativa lanza excepcion
+[OK]    Capacidad 1 funciona
+
+--- PilaEnlazada ---
+[OK]    Pila nueva esta vacia
+[OK]    Pila nueva tiene tamano 0
+[OK]    pop en pila vacia lanza excepcion
+[OK]    peek en pila vacia lanza excepcion
+[OK]    Tras 3 push el tamano es 3
+[OK]    peek devuelve el ultimo elemento (30)
+[OK]    peek no retira el elemento
+[OK]    pop respeta el orden LIFO
+[OK]    Queda vacia tras sacar todo
+[OK]    Se puede reutilizar tras vaciarla
+[OK]    Soporta 1000 elementos
+[OK]    1000 pop salen en orden inverso
+[OK]    5 nodos vivos dentro de la pila
+[OK]    El destructor libera todos los nodos
+
+Resultado: 33 de 33 pruebas correctas

@@ -1,0 +1,21 @@
+# id_pedido|id_caja|tienda|estado|hora_entrega
+P001|C020|Pulperia La Esperanza|Entregado|08:00
+P001|C019|Pulperia La Esperanza|Entregado|08:00
+P001|C018|Pulperia La Esperanza|Entregado|08:00
+P002|C017|Mini Super El Ahorro|Entregado|08:25
+P002|C016|Mini Super El Ahorro|Entregado|08:25
+P004|C015|Comercial Los Pinos|Entregado|08:50
+P004|C014|Comercial Los Pinos|Entregado|08:50
+P007|C013|Pulperia El Carmen|Entregado|09:15
+P003|C012|Pulperia San Jose|Entregado|09:40
+P003|C011|Pulperia San Jose|Entregado|09:40
+P003|C010|Pulperia San Jose|Entregado|09:40
+P003|C009|Pulperia San Jose|Entregado|09:40
+P006|C008|Mini Super La Familia|Entregado|10:05
+P006|C007|Mini Super La Familia|Entregado|10:05
+P005|C006|Pulperia Mi Bendicion|Entregado|10:30
+P005|C005|Pulperia Mi Bendicion|Entregado|10:30
+P005|C004|Pulperia Mi Bendicion|Entregado|10:30
+P008|C003|Comercial El Progreso|Entregado|10:55
+P008|C002|Comercial El Progreso|Entregado|10:55
+P008|C001|Comercial El Progreso|Entregado|10:55
