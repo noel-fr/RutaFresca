@@ -289,7 +289,7 @@ Los tiempos promedio se expresan en milisegundos (`ms`):
 
 ### 10.4. Gráfica de resultados
 
-![Gráfica comparativa del experimento Big O](../evidencias/big_o/CAP_01.png)
+![Gráfica comparativa del experimento Big O](../evidencias/big_o/CAP_01.jpeg)
 
 *Figura 1. Comparación de tiempos de ejecución para operaciones $O(1)$ y $O(n)$ en `ListaEnlazada`.*
 
