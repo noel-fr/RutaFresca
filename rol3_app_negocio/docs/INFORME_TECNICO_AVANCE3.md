@@ -287,11 +287,11 @@ Los tiempos promedio se expresan en milisegundos (`ms`):
 
 ### 10.4. Evidencias y gráfica de resultados
 
-![Dashboard comparativo del experimento Big O](../evidencias/big_o/CAP_01.png)
+![Dashboard comparativo del experimento Big O](../evidencias/big_o/CAP_01.jpeg)
 
 *Figura 1. Dashboard comparativo de tiempos de ejecución para operaciones O(1) y O(n) en `ListaEnlazada`.*
 
-![Ejecución experimental en consola](../evidencias/big_o/CAP_02.png)
+![Ejecución experimental en consola](../evidencias/big_o/CAP_02.jpeg)
 
 *Figura 2. Salida de ejecución del experimento Big O mediante `performance.now()` en consola.*
 
