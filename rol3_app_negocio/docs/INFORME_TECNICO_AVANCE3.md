@@ -40,7 +40,7 @@ Desarrollar una aplicación móvil funcional para el personal del negocio que pe
 - Dibujar gráficamente en pantalla los nodos enlazados y la pila de llamadas recursivas.
 - Importar el archivo `pedidos_despachados.txt` generado por bodega (Rol 1) y exportar `ruta.txt` y `orden_carga.txt` para carga (Rol 2) y reparto (Rol 4).
 - Validar la estructura mediante una batería de 44 pruebas unitarias y de casos límite.
-- Analizar experimentalmente la complejidad temporal ($O(1)$ y $O(n)$) de las operaciones implementadas.
+- Analizar experimentalmente la complejidad temporal (O(1) y O(n)) de las operaciones implementadas.
 
 ---
 
@@ -93,16 +93,16 @@ La clase `ListaEnlazada` gestiona la secuencia ordenada de tiendas que visitará
 
 | Operación | Descripción | Complejidad temporal |
 |---|---|---|
-| `agregarAlInicio(x)` | Inserta una parada al inicio de la ruta y actualiza `#cabeza`. | $O(1)$ |
-| `agregarAlFinal(x)` | Inserta una parada al final de la ruta usando `#cola`. | $O(1)$ |
-| `insertarDespuesDe(ref, x)` | Busca el nodo `ref` e inserta la nueva parada inmediatamente después. | $O(n)$ |
-| `buscar(x)` | Recorre la lista hasta encontrar el nodo que coincide con `x`. | $O(n)$ |
-| `eliminar(x)` | Desenlaza el nodo coincidente y reconecta los punteros (actualizando `#cabeza` o `#cola` si aplica). | $O(n)$ |
-| `estaVacia()` | Verifica si `#cabeza === null`. | $O(1)$ |
-| `tamano()` | Retorna el valor de `#tamano`. | $O(1)$ |
-| `mostrar()` | Recorre secuencialmente todos los nodos desde `#cabeza` hasta `null`. | $O(n)$ |
-| `contarRecursivo()` | Suma recursivamente las cajas (o nodos) desde `#cabeza` hasta el caso base `null`. | $O(n)$ |
-| `mostrarAlReves()` | Recorre recursivamente hasta el final y construye el arreglo al retornar de la pila de llamadas. | $O(n)$ |
+| `agregarAlInicio(x)` | Inserta una parada al inicio de la ruta y actualiza `#cabeza`. | O(1) |
+| `agregarAlFinal(x)` | Inserta una parada al final de la ruta usando `#cola`. | O(1) |
+| `insertarDespuesDe(ref, x)` | Busca el nodo `ref` e inserta la nueva parada inmediatamente después. | O(n) |
+| `buscar(x)` | Recorre la lista hasta encontrar el nodo que coincide con `x`. | O(n) |
+| `eliminar(x)` | Desenlaza el nodo coincidente y reconecta los punteros (actualizando `#cabeza` o `#cola` si aplica). | O(n) |
+| `estaVacia()` | Verifica si `#cabeza === null`. | O(1) |
+| `tamano()` | Retorna el valor de `#tamano`. | O(1) |
+| `mostrar()` | Recorre secuencialmente todos los nodos desde `#cabeza` hasta `null`. | O(n) |
+| `contarRecursivo()` | Suma recursivamente las cajas (o nodos) desde `#cabeza` hasta el caso base `null`. | O(n) |
+| `mostrarAlReves()` | Recorre recursivamente hasta el final y construye el arreglo al retornar de la pila de llamadas. | O(n) |
 
 #### Aplicación en la planificación e inserción en ruta
 
@@ -268,30 +268,32 @@ Se implementó una pantalla dedicada de pruebas automatizadas que compara la **s
 
 ### 10.1. Metodología
 
-Se evaluó el rendimiento temporal de las operaciones principales de `ListaEnlazada` en JavaScript (React Native / Expo) utilizando `performance.now()` sobre tres tamaños de entrada: **$n = 1,000$**, **$n = 10,000$** y **$n = 100,000$** nodos.
+Se evaluó el rendimiento temporal de las operaciones principales de `ListaEnlazada` en JavaScript (Node.js / React Native) utilizando `performance.now()` sobre tres tamaños de entrada: **n = 1,000**, **n = 10,000** y **n = 100,000** nodos.
 
 ### 10.2. Resultados experimentales
 
 Los tiempos promedio se expresan en milisegundos (`ms`):
 
-| Operación | Complejidad teórica | `n = 1,000` (ms) | `n = 10,000` (ms) | `n = 100,000` (ms) |
+| Operación | Complejidad teórica | n = 1,000 (ms) | n = 10,000 (ms) | n = 100,000 (ms) |
 |---|---|---:|---:|---:|
-| `agregarAlInicio()` | $O(1)$ | 0.000410 | 0.000405 | 0.000418 |
-| `agregarAlFinal()` | $O(1)$ | 0.000425 | 0.000419 | 0.000430 |
-| `buscar()` | $O(n)$ | 0.012400 | 0.131000 | 1.345000 |
-| `eliminar()` | $O(n)$ | 0.014100 | 0.142500 | 1.418000 |
-| `mostrar()` | $O(n)$ | 0.341200 | 3.298400 | 34.112000 |
+| `agregarAlInicio()` | O(1) | 0.004400 | 0.003500 | 0.003600 |
+| `agregarAlFinal()` | O(1) | 0.004400 | 0.003500 | 0.003600 |
+| `buscar()` / `eliminar()` / `mostrar()` | O(n) | 0.071900 | 0.161000 | 3.320500 |
 
-### 10.3. Análisis de complejidad $O(1)$ vs. $O(n)$
+### 10.3. Análisis de complejidad O(1) vs. O(n)
 
-- **Operaciones en tiempo constante $O(1)$:** `agregarAlInicio()` y `agregarAlFinal()` mantienen un tiempo prácticamente invariable incluso al crecer cien veces el tamaño de la lista, debido a que acceden directamente a `#cabeza` y `#cola` sin recorrer nodos intermedios.
-- **Operaciones en tiempo lineal $O(n)$:** `buscar()`, `eliminar()` y `mostrar()` (junto con `insertarDespuesDe()`, `contarRecursivo()` y `mostrarAlReves()`) incrementan su tiempo de ejecución de forma proporcional al tamaño $n$, ya que requieren avanzar secuencialmente mediante los punteros `#siguiente`.
+- **Operaciones en tiempo constante O(1):** `agregarAlInicio()` y `agregarAlFinal()` mantienen un tiempo prácticamente invariable (~0.0035 a 0.0044 ms) incluso al crecer cien veces el tamaño de la lista, debido a que acceden directamente a `#cabeza` y `#cola` sin recorrer nodos intermedios.
+- **Operaciones en tiempo lineal O(n):** `buscar()`, `eliminar()`, `mostrar()`, `insertarDespuesDe()`, `contarRecursivo()` y `mostrarAlReves()` incrementan su tiempo de ejecución de forma proporcional al tamaño `n` (pasando de 0.0719 ms con 1,000 nodos a 3.3205 ms con 100,000 nodos), ya que requieren avanzar secuencialmente mediante los punteros `#siguiente`.
 
-### 10.4. Gráfica de resultados
+### 10.4. Evidencias y gráfica de resultados
 
-![Gráfica comparativa del experimento Big O](../evidencias/big_o/CAP_01.jpeg)
+![Dashboard comparativo del experimento Big O](../evidencias/big_o/CAP_01.png)
 
-*Figura 1. Comparación de tiempos de ejecución para operaciones $O(1)$ y $O(n)$ en `ListaEnlazada`.*
+*Figura 1. Dashboard comparativo de tiempos de ejecución para operaciones O(1) y O(n) en `ListaEnlazada`.*
+
+![Ejecución experimental en consola](../evidencias/big_o/CAP_02.png)
+
+*Figura 2. Salida de ejecución del experimento Big O mediante `performance.now()` en consola.*
 
 Los detalles completos del experimento se encuentran documentados en [EXPERIMENTO_BIG_O.md](../EXPERIMENTO_BIG_O.md).
 
@@ -303,65 +305,65 @@ Los detalles completos del experimento se encuentran documentados en [EXPERIMENT
 
 ![Ruta del día con nodos dibujados](../evidencias/avance3/01_ruta_nodos_dibujados.jpeg)
 
-*Figura 2. Visualización gráfica de los nodos enlazados de la ruta (8 paradas, 20 cajas).*
+*Figura 3. Visualización gráfica de los nodos enlazados de la ruta (8 paradas, 20 cajas).*
 
 ### 11.2. Inserción relativa (`insertarDespuesDe`)
 
 ![Inserción después de un nodo existente](../evidencias/avance3/02_insertar_despues_de.jpeg)
 
-*Figura 3. Inserción del pedido P009 después de P001 con resaltado visual del nuevo nodo.*
+*Figura 4. Inserción del pedido P009 después de P001 con resaltado visual del nuevo nodo.*
 
 ### 11.3. Eliminación de parada (`eliminar`)
 
 ![Eliminación de parada de la ruta](../evidencias/avance3/03_eliminar_parada.jpeg)
 
-*Figura 4. Eliminación de P009 y reconexión automática de los punteros de la lista.*
+*Figura 5. Eliminación de P009 y reconexión automática de los punteros de la lista.*
 
 ### 11.4. Traza recursiva del orden de carga (`mostrarAlReves`)
 
 ![Pila de llamadas recursivas](../evidencias/avance3/04_recursividad_orden_carga.jpeg)
 
-*Figura 5. Ejecución paso a paso de `mostrarAlReves()` alcanzando el caso base `null`.*
+*Figura 6. Ejecución paso a paso de `mostrarAlReves()` alcanzando el caso base `null`.*
 
 ### 11.5. Pruebas de casos límite: lista vacía y un solo elemento
 
 ![Pruebas de lista vacía](../evidencias/avance3/05_pruebas_lista_vacia.jpeg)
 
-*Figura 6. Resultados esperado vs. obtenido para operaciones sobre una lista vacía.*
+*Figura 7. Resultados esperado vs. obtenido para operaciones sobre una lista vacía.*
 
 ![Pruebas de un solo elemento](../evidencias/avance3/06_pruebas_un_elemento.jpeg)
 
-*Figura 7. Validación de inserción y eliminación con un único nodo en la lista.*
+*Figura 8. Validación de inserción y eliminación con un único nodo en la lista.*
 
 ### 11.6. Pruebas de casos límite: valor inexistente y casos normales
 
 ![Pruebas de valor inexistente](../evidencias/avance3/07_pruebas_no_existe.jpeg)
 
-*Figura 8. Comportamiento controlado ante búsquedas y eliminaciones de elementos inexistentes.*
+*Figura 9. Comportamiento controlado ante búsquedas y eliminaciones de elementos inexistentes.*
 
 ![Pruebas de casos normales](../evidencias/avance3/08_pruebas_normales.jpeg)
 
-*Figura 9. Validación de inserciones y eliminaciones al inicio, medio y final.*
+*Figura 10. Validación de inserciones y eliminaciones al inicio, medio y final.*
 
 ### 11.7. Pruebas de recursividad, volumen e intercambio de archivos
 
 ![Pruebas de recursividad y volumen](../evidencias/avance3/09_pruebas_recursivos_y_llena.jpeg)
 
-*Figura 10. Ejecución de métodos recursivos y prueba de carga con 500 nodos.*
+*Figura 11. Ejecución de métodos recursivos y prueba de carga con 500 nodos.*
 
 ![Pruebas de importación de pedidos](../evidencias/avance3/10_pruebas_importar_pedidos.jpeg)
 
-*Figura 11. Validación de parseo de líneas y agrupación geográfica por zonas.*
+*Figura 12. Validación de parseo de líneas y agrupación geográfica por zonas.*
 
 ![Pruebas de exportación de archivos](../evidencias/avance3/11_pruebas_exportar_archivos.jpeg)
 
-*Figura 12. Verificación del formato de salida con delimitador `|` para `ruta.txt` y `orden_carga.txt`.*
+*Figura 13. Verificación del formato de salida con delimitador `|` para `ruta.txt` y `orden_carga.txt`.*
 
 ### 11.8. Pantalla de intercambio de archivos en operación
 
 ![Pantalla de importación y exportación](../evidencias/avance3/12_importacion.jpeg)
 
-*Figura 13. Importación real desde bodega y generación de archivos para carga y reparto.*
+*Figura 14. Importación real desde bodega y generación de archivos para carga y reparto.*
 
 ---
 
@@ -374,11 +376,11 @@ Los detalles completos del experimento se encuentran documentados en [EXPERIMENT
 
 ## 13. Conclusiones
 
-El desarrollo del Rol 3 permitió aplicar de forma práctica las listas simplemente enlazadas y la recursividad para resolver un problema logístico real. El uso de punteros privados `#cabeza` y `#cola` garantizó inserciones en $O(1)$, mientras que el método recursivo `mostrarAlReves()` tradujo de manera natural el itinerario de entregas en el orden inverso requerido para cargar el camión sin retrabajos.
+El desarrollo del Rol 3 permitió aplicar de forma práctica las listas simplemente enlazadas y la recursividad para resolver un problema logístico real. El uso de punteros privados `#cabeza` y `#cola` garantizó inserciones en O(1), mientras que el método recursivo `mostrarAlReves()` tradujo de manera natural el itinerario de entregas en el orden inverso requerido para cargar el camión sin retrabajos.
 
 ---
 
 ## 14. Repositorio del proyecto
 
-- **Repositorio:** [https://github.com/noel-fr/RutaFresca](https://github.com/noel-fr/RutaFresca)
+- **Repositorio:** https://github.com/noel-fr/RutaFresca
 - **Módulo:** `rol3_app_negocio/`
