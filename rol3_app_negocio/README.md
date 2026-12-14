@@ -199,7 +199,7 @@ La integración entre los módulos del Grupo 2 se realiza mediante archivos de t
 ## 10. Pruebas y experimento Big O
 
 - **Pruebas unitarias:** 44 de 44 pruebas aprobadas (cubriendo lista vacía, un solo elemento, valor inexistente, casos normales, métodos recursivos, volumen de 500 nodos y parseo/exportación de archivos).
-- **Complejidad temporal:** Validada con `n = 1,000`, `n = 10,000` y `n = 100,000` nodos, confirmando $O(1)$ en `agregarAlInicio()` y `agregarAlFinal()`, y $O(n)$ en `buscar()`, `eliminar()`, `mostrar()`, `contarRecursivo()` y `mostrarAlReves()`.
+- **Complejidad temporal:** Validada con `n = 1,000`, `n = 10,000` y `n = 100,000` nodos, confirmando complejidad O(1) en `agregarAlInicio()` y `agregarAlFinal()`, y complejidad O(n) en `buscar()`, `eliminar()`, `mostrar()`, `contarRecursivo()` y `mostrarAlReves()`.
 
 ---
 
