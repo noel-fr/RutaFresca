@@ -44,7 +44,7 @@ export function armarRutaPorZonas(pedidos, ordenZonas) {
     for (const p of pedidos) {
       if (norm(p.zona) === norm(zona)) {
         lista.agregarAlFinal({
-          ordenParada: lista.tamano() + 1,
+          ordenParada: lista.tamaño() + 1,
           idPedido: p.idPedido,
           tienda: p.tienda,
           zona: p.zona,

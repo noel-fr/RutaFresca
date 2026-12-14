@@ -53,7 +53,7 @@ export default function Ruta({ lista, refrescar, reemplazar }) {
       return null;
     }
     return {
-      ordenParada: lista.tamano() + 1,
+      ordenParada: lista.tamaño() + 1,
       idPedido: id,
       tienda: nombre,
       zona: zona.trim() === "" ? "-" : zona.trim(),
@@ -153,7 +153,7 @@ export default function Ruta({ lista, refrescar, reemplazar }) {
     }
     reemplazar(nueva);
     setResaltado({ id: null, tipo: "nuevo" });
-    avisar("Se cargaron " + nueva.tamano() + " paradas del texto pegado.");
+    avisar("Se cargaron " + nueva.tamaño() + " paradas del texto pegado.");
   }
 
   function vaciar() {
@@ -166,7 +166,7 @@ export default function Ruta({ lista, refrescar, reemplazar }) {
     <ScrollView style={estilos.pantalla} contentContainerStyle={estilos.contenido} keyboardShouldPersistTaps="handled">
       <Text style={estilos.titulo}>Ruta del día</Text>
       <Text style={estilos.resumen}>
-        Paradas: {lista.tamano()}   |   Cajas totales: {lista.contarRecursivo()}
+        Paradas: {lista.tamaño()}   |   Cajas totales: {lista.contarRecursivo()}
       </Text>
 
       <ListaDibujada paradas={paradas} resaltadoId={resaltado.id} tipoResaltado={resaltado.tipo} />

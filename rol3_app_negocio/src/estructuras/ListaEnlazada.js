@@ -150,7 +150,7 @@ export class ListaEnlazada {
   }
 
   // Devuelve cuántas paradas hay. O(1)
-  tamano() {
+  tamaño() {
     return this.#cantidad;
   }
 
