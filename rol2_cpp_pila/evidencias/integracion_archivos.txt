@@ -1,0 +1,16 @@
+Integracion de archivos – Rol 2
+
+Entradas utilizadas: datos/ejemplo/orden_carga.txt y datos/ejemplo/pedidos_despachados.txt
+Validacion: cada id_pedido y tienda de la orden se contrasto con el archivo del Rol 1.
+Salida generada: datos/entregas.txt
+Registros de cajas cargadas y entregadas: 20
+Implementacion probada: PilaEstatica y PilaEnlazada
+Comparacion: ambos archivos de salida fueron identicos (diff sin diferencias).
+Formato de salida: # id_pedido|id_caja|tienda|estado|hora_entrega
+
+Primeros registros de datos/entregas.txt:
+# id_pedido|id_caja|tienda|estado|hora_entrega
+P001|C020|Pulperia La Esperanza|Entregado|08:00
+P001|C019|Pulperia La Esperanza|Entregado|08:00
+P001|C018|Pulperia La Esperanza|Entregado|08:00
+P002|C017|Mini Super El Ahorro|Entregado|08:25

@@ -1,0 +1,25 @@
+Cajas cargadas: 20
+Camion (tope primero):
+C020 | P001 | Pulperia La Esperanza
+C019 | P001 | Pulperia La Esperanza
+C018 | P001 | Pulperia La Esperanza
+C017 | P002 | Mini Super El Ahorro
+C016 | P002 | Mini Super El Ahorro
+C015 | P004 | Comercial Los Pinos
+C014 | P004 | Comercial Los Pinos
+C013 | P007 | Pulperia El Carmen
+C012 | P003 | Pulperia San Jose
+C011 | P003 | Pulperia San Jose
+C010 | P003 | Pulperia San Jose
+C009 | P003 | Pulperia San Jose
+C008 | P006 | Mini Super La Familia
+C007 | P006 | Mini Super La Familia
+C006 | P005 | Pulperia Mi Bendicion
+C005 | P005 | Pulperia Mi Bendicion
+C004 | P005 | Pulperia Mi Bendicion
+C003 | P008 | Comercial El Progreso
+C002 | P008 | Comercial El Progreso
+C001 | P008 | Comercial El Progreso
+
+Cajas entregadas: 20
+Archivo generado: /tmp/entregas_enlazada.txt
