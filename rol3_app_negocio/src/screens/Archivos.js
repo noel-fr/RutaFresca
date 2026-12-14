@@ -36,7 +36,7 @@ export default function Archivos({ lista, reemplazar }) {
     const nueva = armarRutaPorZonas(pedidos, ordenZonas);
     reemplazar(nueva);
     avisar(
-      "Ruta armada con " + nueva.tamano() + " paradas y " + nueva.contarRecursivo() +
+      "Ruta armada con " + nueva.tamaño() + " paradas y " + nueva.contarRecursivo() +
         " cajas. Revísala en la pantalla Ruta."
     );
   }

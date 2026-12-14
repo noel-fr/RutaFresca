@@ -16,7 +16,7 @@ function parada(idPedido, tienda, cantidadCajas) {
 const CASOS = [
   // ----- Lista vacía -----
   { grupo: "Vacía", nombre: "estaVacia()", esperado: true, correr: () => new ListaEnlazada().estaVacia() },
-  { grupo: "Vacía", nombre: "tamano()", esperado: 0, correr: () => new ListaEnlazada().tamano() },
+  { grupo: "Vacía", nombre: "tamaño()", esperado: 0, correr: () => new ListaEnlazada().tamaño() },
   { grupo: "Vacía", nombre: "mostrar()", esperado: [], correr: () => new ListaEnlazada().mostrar() },
   { grupo: "Vacía", nombre: "buscar(1)", esperado: null, correr: () => new ListaEnlazada().buscar(1) },
   { grupo: "Vacía", nombre: "eliminar(1)", esperado: false, correr: () => new ListaEnlazada().eliminar(1) },
@@ -26,7 +26,7 @@ const CASOS = [
 
   // ----- Un solo elemento -----
   { grupo: "Un elemento", nombre: "agregarAlFinal('A') y mostrar()", esperado: ["A"], correr: () => crear("A").mostrar() },
-  { grupo: "Un elemento", nombre: "agregarAlInicio('A') y tamano()", esperado: 1, correr: () => { const l = new ListaEnlazada(); l.agregarAlInicio("A"); return l.tamano(); } },
+  { grupo: "Un elemento", nombre: "agregarAlInicio('A') y tamaño()", esperado: 1, correr: () => { const l = new ListaEnlazada(); l.agregarAlInicio("A"); return l.tamaño(); } },
   { grupo: "Un elemento", nombre: "mostrarAlReves()", esperado: ["A"], correr: () => crear("A").mostrarAlReves() },
   { grupo: "Un elemento", nombre: "eliminar('A') deja la lista vacía", esperado: [true, true], correr: () => { const l = crear("A"); return [l.eliminar("A"), l.estaVacia()]; } },
   { grupo: "Un elemento", nombre: "eliminar('A') y luego agregarAlFinal('B')", esperado: ["B"], correr: () => { const l = crear("A"); l.eliminar("A"); l.agregarAlFinal("B"); return l.mostrar(); } },
@@ -34,7 +34,7 @@ const CASOS = [
   // ----- Valor que no existe -----
   { grupo: "No existe", nombre: "buscar('Z')", esperado: null, correr: () => crear("A", "B").buscar("Z") },
   { grupo: "No existe", nombre: "eliminar('Z') no cambia la lista", esperado: [false, ["A", "B"]], correr: () => { const l = crear("A", "B"); return [l.eliminar("Z"), l.mostrar()]; } },
-  { grupo: "No existe", nombre: "insertarDespuesDe('Z', 'X') no cambia la lista", esperado: [false, 2], correr: () => { const l = crear("A", "B"); return [l.insertarDespuesDe("Z", "X"), l.tamano()]; } },
+  { grupo: "No existe", nombre: "insertarDespuesDe('Z', 'X') no cambia la lista", esperado: [false, 2], correr: () => { const l = crear("A", "B"); return [l.insertarDespuesDe("Z", "X"), l.tamaño()]; } },
 
   // ----- Operaciones normales -----
   { grupo: "Normales", nombre: "agregarAlInicio('A') a [B, C]", esperado: ["A", "B", "C"], correr: () => { const l = crear("B", "C"); l.agregarAlInicio("A"); return l.mostrar(); } },
@@ -53,7 +53,7 @@ const CASOS = [
   { grupo: "Recursivos", nombre: "mostrarAlReves() no modifica la lista", esperado: [1, 2, 3], correr: () => { const l = crear(1, 2, 3); l.mostrarAlReves(); return l.mostrar(); } },
 
   // ----- "Llena": la lista enlazada no tiene capacidad fija -----
-  { grupo: "Llena", nombre: "500 nodos (sin capacidad fija): tamano()", esperado: 500, correr: () => { const l = new ListaEnlazada(); for (let i = 0; i < 500; i++) l.agregarAlFinal(parada("P" + i, "T" + i, 1)); return l.tamano(); } },
+  { grupo: "Llena", nombre: "500 nodos (sin capacidad fija): tamaño()", esperado: 500, correr: () => { const l = new ListaEnlazada(); for (let i = 0; i < 500; i++) l.agregarAlFinal(parada("P" + i, "T" + i, 1)); return l.tamaño(); } },
   { grupo: "Llena", nombre: "500 nodos: contarRecursivo()", esperado: 500, correr: () => { const l = new ListaEnlazada(); for (let i = 0; i < 500; i++) l.agregarAlFinal(parada("P" + i, "T" + i, 1)); return l.contarRecursivo(); } },
 ];
 
